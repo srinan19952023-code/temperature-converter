@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="main-container">
+    
+        <div class="card">
+            <h1 id="heading">Temperature converter</h1>
+            <label>Celsius</label>
+            <input type="number" id="number" placeholder="Enter the celsius value">
+            <button id="btn">Convert</button>
+            <p id="result">Fahrenheit is :</p>
+
+        </div>
+
+    </div>
+    <script>
+        let heading=document.querySelector("#heading");
+        let number=document.querySelector("#number");
+        let btn=document.querySelector("#btn");
+        let result=document.querySelector("#result");
+
+
+function addItem(){
+
+      if(number.value.trim() === "")
+    {
+        result.innerText="Please enter a value";
+        return;
+    }
+   
+
+     
+       let celsius = Number(number.value);  
+       
+        if (isNaN(celsius)) {
+    result.innerText = "Please enter a valid number";
+    return;
+} 
+    
+        let fahrenheit = (celsius * 9/5) + 32;
+            
+        result.innerText= "Fahrenheit is :" +  fahrenheit + " °F";
+
+        }
+    btn.addEventListener("click" ,  function(event){
+ addItem();
+               });
+
+        number.addEventListener("keydown" , function(event){
+            if(event.key==="Enter")
+            addItem();
+        });
+
+    </script>
+</body>
+</html>
